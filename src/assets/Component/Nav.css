@@ -25,10 +25,6 @@
   text-decoration: none;
 }
 
-.name1 span {
-  color: var(--color-mint);
-}
-
 .nav-items {
   display: flex;
   align-items: center;

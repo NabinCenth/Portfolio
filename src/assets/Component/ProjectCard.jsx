@@ -13,8 +13,12 @@ const ProjectCard = ({ title, description, image, link, category = "WebApplicati
     "operatingSystem": "Web",
     "author": {
       "@type": "Person",
-      "name": "Nabin Pokharel",
-      "alternateName": ["NabinCenth", "Bed Prasad Pokharel"]
+      "name": "Bed Prasad Pokharel",
+      "alternateName": "NabinCenth",
+      "sameAs": [
+        "https://github.com/NabinCenth",
+        "https://www.linkedin.com/in/nabincenth"
+      ]
     }
   };
 

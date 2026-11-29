@@ -64,6 +64,12 @@
   margin: 0;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
 .site-footer a {
   color: var(--color-paper);
   text-decoration-color: rgba(243, 244, 236, 0.4);

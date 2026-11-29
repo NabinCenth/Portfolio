@@ -17,7 +17,7 @@ function Card() {
           <p className="hero-kicker">Full-stack developer based in Nepal</p>
           <h1 className="name" id="hero-heading">Thoughtful digital experiences, built for people.</h1>
           <p className="role">
-            I’m Nabin Pokharel, a <Typewriter /> who cares about the details—from the first interaction to the last line of code.
+            I’m Bed Prasad Pokharel, a <Typewriter /> who cares about the details—from the first interaction to the last line of code.
           </p>
           <p className="description">
             I build modern web applications with React, JavaScript, and Node.js. My focus is clear interfaces, useful products, and dependable engineering.
@@ -29,7 +29,7 @@ function Card() {
         <div className="photo">
           <img
             src={profile}
-            alt="Nabin Pokharel in front of the World Peace Pagoda in Pokhara"
+            alt="Bed Prasad Pokharel in front of the World Peace Pagoda in Pokhara"
             loading="eager"
             fetchPriority="high"
           />
