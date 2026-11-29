@@ -1,34 +1,40 @@
 import React from 'react';
 import './Card.css';
-import avt from '../avt.png';
+import profile from '../profile.png';
 import Typewriter from './Typewriter';
 import cardBg from '../background.jpg';
 
 function Card() {
   return (
-    < section className="card-container" style={{ backgroundImage: `url(${cardBg})` }}>
-      <div className="photo">
-        {/* Added alt text and eager loading for LCP performance */}
-        <img 
-          src={avt} 
-          alt="Nabin Pokharel - Full Stack Web Developer" 
-          loading="eager" 
-          fetchpriority="high"
-        />
-      </div>
-      <div className="texts">
-        {/* Changed name to H1 for SEO ranking */}
-        <h1 className="name">Hi, I'm Nabin Pokharel</h1>
-        
-        {/* Typewriter often contains your job title - keep it prominent */}
-        <div className="role" aria-live="polite">
-          <Typewriter />
+    <section
+      className="card-container"
+      id="home"
+      aria-labelledby="hero-heading"
+      style={{ "--hero-image": `url(${cardBg})` }}
+    >
+      <div className="hero-inner">
+        <div className="texts" id="about">
+          <p className="hero-kicker">Full-stack developer based in Nepal</p>
+          <h1 className="name" id="hero-heading">Thoughtful digital experiences, built for people.</h1>
+          <p className="role">
+            I’m Nabin Pokharel, a <Typewriter /> who cares about the details—from the first interaction to the last line of code.
+          </p>
+          <p className="description">
+            I build modern web applications with React, JavaScript, and Node.js. My focus is clear interfaces, useful products, and dependable engineering.
+          </p>
+          <a className="hero-link" href="#projects">
+            Explore my work <span aria-hidden="true">↘</span>
+          </a>
         </div>
-
-        <p className="description">
-          I build modern, responsive web applications using <strong>React</strong>, <strong>JavaScript</strong>, and <strong>Node.js</strong>. 
-          Passionate about creating clean UI/UX designs and high-performance engineering.
-        </p>
+        <div className="photo">
+          <img
+            src={profile}
+            alt="Nabin Pokharel in front of the World Peace Pagoda in Pokhara"
+            loading="eager"
+            fetchPriority="high"
+          />
+          <p className="photo-caption">Based in Nepal. Building for the web.</p>
+        </div>
       </div>
     </section>
   );

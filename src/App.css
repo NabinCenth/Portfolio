@@ -1,32 +1,95 @@
-#project-heading {
-    font-family: 'Times New Roman', serif;
-    font-size: 2.5rem;
-    font-weight: 700;
-    text-align: center;
-        color: #1abc9c;
-    margin-bottom: 1rem; /* add spacing below title */
+.App {
+  min-height: 100vh;
+  overflow: clip;
 }
 
-#project-descrip {
-    font-family: 'Work Sans', sans-serif;
-    font-size: 1.2rem;
-    text-align: center;
-    margin-bottom: 2rem; /* spacing before cards */
-    color: #555; /* subtle text color for readability */
+.App main {
+  width: 100%;
 }
-.card-container { 
-    margin-top: 2rem;
+
+.projects {
+  width: min(100% - var(--page-gutter) * 2, 1320px);
+  margin: 0 auto;
+  padding: clamp(5rem, 10vw, 9rem) 0;
+  scroll-margin-top: 5rem;
 }
+
+.projects-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.projects-heading h2 {
+  max-width: 13ch;
+  margin: 0;
+  color: var(--color-paper);
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.projects-heading p {
+  max-width: 25rem;
+  margin: 0 0 0.25rem;
+  color: var(--color-fern);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
 .projectslist {
-    display: flex;
-    justify-content: space-around;
-    gap: 4rem; /* space between project cards */
-    flex-wrap: wrap; /* wrap to next line on smaller screens */
-    padding: 0 2rem; /* horizontal padding for smaller screens */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
 }
-.app{
-    display: flex;
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: min(100% - var(--page-gutter) * 2, 1320px);
+  margin: 0 auto;
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-fern);
+  font-size: 0.875rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--color-paper);
+  text-decoration-color: rgba(243, 244, 236, 0.4);
+  text-underline-offset: 0.25em;
+}
+
+.site-footer a:hover {
+  color: var(--color-mint);
+}
+
+@media (max-width: 760px) {
+  .projects-heading {
+    align-items: start;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    gap: 1rem;
+  }
+
+  .projectslist {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-footer {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
 }

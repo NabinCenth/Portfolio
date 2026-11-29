@@ -2,15 +2,15 @@ import "./Nav.css";
 
 function Nav() {
   return (
-    <nav className="nav">
-      <div className="name1">NabinCenth</div>
-      <div className="nav-items">
-        <a href="#" className="nav-item">Home</a>
-        <a href="#" className="nav-item">About</a>
-        <a href="#" className="nav-item">Projects</a>
-        <a href="#" className="nav-item">Contact</a>
-      </div>
-    </nav>
+    <header className="site-header">
+      <nav className="nav" aria-label="Main navigation">
+        <a href="#home" className="name1" aria-label="Nabin Pokharel home">Nabin<span>Centh</span></a>
+        <div className="nav-items">
+          <a href="#about" className="nav-item">About</a>
+          <a href="#projects" className="nav-item">Projects</a>
+        </div>
+      </nav>
+    </header>
   );
 }
 

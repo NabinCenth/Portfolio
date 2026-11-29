@@ -1,8 +1,7 @@
-import React from 'react';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import './Project.css';
 
-const ProjectCard = ({ title, description, image, link, category = "WebApplication" }) => {
+const ProjectCard = ({ title, description, image, link, category = "WebApplication", tags = [], altText }) => {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -28,23 +27,27 @@ const ProjectCard = ({ title, description, image, link, category = "WebApplicati
       <article className="project-card">
         <div className="card-image-wrapper">
           <img 
-            src={image || "https://via.placeholder.com/400x250"} 
-            alt={`${title} - Project by Nabin Pokharel`} 
+            src={image}
+            alt={altText || `${title} interface`}
             className="card-image"
             loading="lazy"
           />
         </div>
 
         <div className="card-content">
+          <p className="project-category">{category}</p>
           <h3 className="project-title">{title}</h3>
           <p className="project-desc">{description}</p>
+          <ul className="project-tags" aria-label={`${title} technologies`}>
+            {tags.map((tag) => <li key={tag}>{tag}</li>)}
+          </ul>
           <a 
             href={link} 
             target="_blank" 
             rel="noopener noreferrer" 
             className="view-btn"
           >
-            View Project
+            Visit project <span aria-hidden="true">↗</span>
           </a>
         </div>
       </article>

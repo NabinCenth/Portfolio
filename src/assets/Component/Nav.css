@@ -1,57 +1,53 @@
-.nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 70px; /* Use min-height instead of fixed vh */
-    width: 100%;      /* Change from 98vw to 100% */
-    box-sizing: border-box; /* Ensures padding doesn't add to width */
-    padding: 0 5%;
-    z-index: 100;
-    position: sticky; /* Keeps it at the top without overlapping content */
-    top: 0;
-    background: rgba(10, 27, 43, 0.8); /* Darker for better contrast */
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.name1 {
-    font-size: 1.6rem; /* slightly bigger */
-    font-family: 'Times New Roman', Times, serif;
-    font-weight: 700; /* use numeric weight instead of 'bolder' */
-    color: #1abc9c; /* modern teal color */
-    letter-spacing: 1px;
-    text-decoration: none;
-    margin-left: 3rem; /* remove fixed margin */
-    padding-left: 2rem; /* better spacing using padding */
-    transition: color 0.3s ease; /* smooth hover color */
-    cursor: pointer;
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: rgba(7, 27, 28, 0.88);
+  backdrop-filter: blur(16px);
 }
 
-.name1:hover {
-    color: #62bafe; /* changes color on hover */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100% - var(--page-gutter) * 2, 1320px);
+  min-height: 76px;
+  margin: 0 auto;
 }
+
+.name1 {
+  color: var(--color-paper);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+}
+
+.name1 span {
+  color: var(--color-mint);
+}
+
 .nav-items {
-    margin-right: 2rem;
-    display: flex;
-    gap: 2rem;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
 }
-.nav-items a {
-    color: #1abc9c;
-    font-family: 'Work Sans', Arial, sans-serif;
-    display: flex;
- 
-    text-decoration: none;
+
+.nav-item {
+  color: var(--color-fern);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 180ms ease;
 }
-.nav-items a:hover {
-    color: #128a72;
-    transition: color 0.3s ease;
+
+.nav-item:hover {
+  color: var(--color-mint);
 }
-@media (max-width: 600px){
-    .name1{
-        padding:0;
-        margin: 0;
-    }
-    .nav{
-        padding: 0;
-        margin: 0;
-    }
+
+@media (max-width: 480px) {
+  .nav {
+    min-height: 68px;
+  }
 }

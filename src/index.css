@@ -1,3 +1,71 @@
-body{
-     background: radial-gradient(circle at top, #123a5a, #0a1b2b 60%, #071422);
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #f3f4ec;
+  background: #071b1c;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-ink: #071b1c;
+  --color-spruce: #0d2928;
+  --color-paper: #f3f4ec;
+  --color-mint: #a8e6c7;
+  --color-fern: #a8bcb3;
+  --color-line: rgba(243, 244, 236, 0.14);
+  --page-gutter: clamp(1.25rem, 6vw, 6.5rem);
+  --font-display: "Manrope", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--color-ink);
+}
+
+body,
+button,
+a {
+  font-family: "DM Sans", sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 5px;
+}
+
+::selection {
+  color: var(--color-ink);
+  background: var(--color-mint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

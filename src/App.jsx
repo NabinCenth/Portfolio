@@ -30,32 +30,37 @@ function App() {
         <Nav />
         <main>
           <Card />
-          <section className="projects" aria-labelledby="project-heading">
-            <h3 id="project-heading">Projects</h3>
-            <p id="project-descrip">A showcase of engineering precision and aesthetic clarity.</p>
-      <section className="projectslist" aria-label="Portfolio Projects">
-  <ProjectCard 
-    title="ChatVibes | Real-Time React Chat Application"
-    image={projectimg}
-    altText="Interface screenshot of ChatVibes messaging app"
-    description="A high-performance real-time chat application built with React and Node.js. Features instant messaging via Socket.io with a focus on clean UI and seamless user experience."
-    link="https://chat-vibes.netlify.app/"
-    category="Web Communication App"
-    tags={ ["React", "Socket.io", "Node.js", "Express"]}
-  />
-
-  <ProjectCard 
-    title="VedDrop | Secure PIN-Based File Sharing"
-    image={veddropImg}
-    altText="VedDrop secure file transfer dashboard"
-    description="Privacy-focused file sharing platform. Securely upload files and transfer via temporary PIN without account creation. Features auto-expiring links for maximum data security."
-    link="https://veddrop.netlify.app/"
-    category="Cybersecurity & File Sharing"
-    tags={["Privacy", "File Transfer", "Web Security"]}
-  />
-</section>
+          <section className="projects" id="projects" aria-labelledby="project-heading">
+            <div className="projects-heading">
+              <h2 id="project-heading">Selected work</h2>
+              <p>Small collection of products built with care, from real-time communication to private file sharing.</p>
+            </div>
+            <div className="projectslist" aria-label="Portfolio projects">
+              <ProjectCard
+                title="ChatVibes"
+                image={projectimg}
+                altText="ChatVibes real-time messaging application"
+                description="A real-time chat app built with React, Node.js, and Socket.io, designed to make joining a conversation feel effortless."
+                link="https://chat-vibes.netlify.app/"
+                category="Real-time communication"
+                tags={["React", "Socket.io", "Node.js", "Express"]}
+              />
+              <ProjectCard
+                title="VedDrop"
+                image={veddropImg}
+                altText="VedDrop temporary PIN-based file sharing interface"
+                description="A privacy-minded way to send files. Share with a temporary PIN, without asking people to create an account."
+                link="https://veddrop.netlify.app/"
+                category="Private file sharing"
+                tags={["Privacy", "File transfer", "Web security"]}
+              />
+            </div>
           </section>
         </main>
+        <footer className="site-footer">
+          <p>Designed and built by Nabin Pokharel.</p>
+          <a href="#home">Back to the top</a>
+        </footer>
       </div>
     </HelmetProvider>
   );

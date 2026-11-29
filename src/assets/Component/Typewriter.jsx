@@ -1,34 +1,35 @@
 import { useState, useEffect } from "react";
 
+const roles = ["Frontend Developer", "Backend Developer"];
+
 export default function Typewriter() {
-  const roles = ["Frontend Developer", "Backend Developer"];
   const [index, setIndex] = useState(0);
   const [text, setText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     const current = roles[index];
-    const speed = isDeleting ? 70 : 120;
+    const isComplete = !isDeleting && text === current;
+    const isEmpty = isDeleting && text === "";
+    const delay = isComplete ? 1000 : isDeleting ? 70 : 120;
 
     const timer = setTimeout(() => {
-      const updatedText = isDeleting
-        ? current.substring(0, text.length - 1)
-        : current.substring(0, text.length + 1);
-
-      setText(updatedText);
-
-      if (!isDeleting && updatedText === current) {
-        setTimeout(() => setIsDeleting(true), 1000);
-      }
-
-      if (isDeleting && updatedText === "") {
+      if (isComplete) {
+        setIsDeleting(true);
+      } else if (isEmpty) {
         setIsDeleting(false);
-        setIndex((prev) => (prev + 1) % roles.length);
+        setIndex((previous) => (previous + 1) % roles.length);
+      } else {
+        setText(isDeleting ? current.substring(0, text.length - 1) : current.substring(0, text.length + 1));
       }
-    }, speed);
+    }, delay);
 
     return () => clearTimeout(timer);
   }, [text, isDeleting, index]);
 
-  return <span className="role-text">{text}<span className="cursor">|</span></span>;
+  return (
+    <span className="role-text" aria-label={roles[index]}>
+      {text}<span className="cursor" aria-hidden="true">|</span>
+    </span>
+  );
 }

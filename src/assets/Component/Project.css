@@ -1,98 +1,105 @@
-/* Custom Variables for Nabin's Brand */
-:root {
-  --primary-teal: #1abc9c;       /* Button / accent color */
-  --primary-teal-hover: #16a085; /* Hover color */
-  --text-dark: #eaf6ff;           /* Matches your bluish-white mountain theme */
-  --text-muted: #aac6dd;          /* Softer text for description */
-  --bg-card: #0b1d2a;             /* Dark card background to match theme */
-  --card-radius: 32px;            /* Large radius for that 'circular' feel */
-  --transition-speed: 0.4s;
-}
-
-/* Project Card */
 .project-card {
-  background: linear-gradient(145deg, #0b1d2a, #132b45); /* Bluish mountain theme gradient */
-  border-radius: var(--card-radius);
+  min-width: 0;
   overflow: hidden;
-  width: 100vw;
-  max-width: 380px;
-  backdrop-filter: blur(4px);      /* Slight blur for frosted look */
-  transition: transform var(--transition-speed) cubic-bezier(0.175, 0.885, 0.32, 1.275),
-              box-shadow var(--transition-speed) ease;
-  border: 1px solid rgba(255, 255, 255, 0.05); /* subtle border to blend with bg */
-  margin-bottom: 20px;
-  color: var(--text-dark);
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--color-spruce);
+  color: var(--color-paper);
+  transition: border-color 200ms ease, transform 200ms ease;
 }
 
-/* Hover Effect: Card Lift */
 .project-card:hover {
-  transform: translateY(-12px);
-  box-shadow: 0 20px 50px rgba(26, 188, 156, 0.25); /* Teal tinted glow on hover */
+  transform: translateY(-4px);
+  border-color: rgba(168, 230, 199, 0.48);
 }
 
-/* Image Wrapper */
 .card-image-wrapper {
-  width: 100%;
-  height: 220px;
   overflow: hidden;
-  position: relative;
+  aspect-ratio: 1.82;
+  background: #102120;
 }
 
 .card-image {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s ease;
+  object-position: center;
+  transition: transform 450ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
 .project-card:hover .card-image {
-  transform: scale(1.1);
+  transform: scale(1.025);
 }
 
-/* Content Area */
 .card-content {
-  padding: 30px;
-  text-align: left;
+  padding: clamp(1.4rem, 3vw, 2rem);
 }
 
-.project-title {
-  font-family: 'Poppins', sans-serif;
-  font-size: 1.4rem;
-  color: var(--text-dark);
-  margin: 0 0 12px 0;
+.project-category {
+  margin: 0 0 0.7rem;
+  color: var(--color-mint);
+  font-size: 0.8rem;
   font-weight: 600;
 }
 
+.project-title {
+  margin: 0;
+  color: var(--color-paper);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1.15;
+}
+
 .project-desc {
-  font-family: "Work Sans", sans-serif;
+  max-width: 38rem;
+  margin: 0.85rem 0 1.25rem;
+  color: var(--color-fern);
   font-size: 0.95rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin-bottom: 25px;
+  line-height: 1.7;
 }
 
-/* Rounded Button */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.project-tags li {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  color: var(--color-paper);
+  font-size: 0.75rem;
+}
+
 .view-btn {
- display: flex;
-
-  justify-content: center;
-  background-color: var(--primary-teal);
-  color: #ffffff;
-  padding: 12px 28px;
-  border-radius: 50px;
-  text-decoration: none;
-  font-family: 'Inter', sans-serif;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--color-mint);
   font-size: 0.9rem;
-  transition: all 0.3s ease;
-  border: none;
-  cursor: pointer;
-  opacity: 0.9;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.view-btn:hover {
-  background-color: var(--primary-teal-hover);
-  box-shadow: 0 5px 15px rgba(26, 188, 156, 0.3);
-  letter-spacing: 0.5px;
-  scale: 1.05;
+.view-btn span {
+  transition: transform 180ms ease;
+}
+
+.view-btn:hover span {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .card-image,
+  .view-btn span {
+    transition: none;
+  }
 }
