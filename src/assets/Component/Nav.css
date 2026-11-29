@@ -32,14 +32,34 @@
 }
 
 .nav-item {
+  position: relative;
   color: var(--color-fern);
   font-size: 0.9rem;
   text-decoration: none;
   transition: color 180ms ease;
 }
 
-.nav-item:hover {
+.nav-item::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.5rem;
+  left: 0;
+  height: 1px;
+  background: var(--color-mint);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.nav-item:hover,
+.nav-item[aria-current="location"] {
   color: var(--color-mint);
+}
+
+.nav-item:hover::after,
+.nav-item[aria-current="location"]::after {
+  transform: scaleX(1);
 }
 
 @media (max-width: 480px) {
